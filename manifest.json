@@ -1,15 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Nimbu Mirchi Keychain Mascot",
+  "name": "Keychain Mascot",
   "version": "1.4.0",
-  "description": "Interactive, physics-driven swinging Nimbu Mirchi ward charm hanging from the top of every webpage with authentic rope physics.",
+  "description": "Interactive, physics-driven swinging keychain mascot hanging from the top of every webpage.",
   "icons": {
     "16": "assets/icon-16.png",
     "48": "assets/icon-48.png",
     "128": "assets/icon-128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "unlimitedStorage"
   ],
   "action": {
     "default_popup": "popup.html",

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="icon-bg" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </radialGradient>
+    <linearGradient id="lemon-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="chilli-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="60%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="icon-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <!-- Background Rounded Squircle with Subtle Glow -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#icon-bg)" stroke="#818cf8" stroke-width="2" filter="url(#icon-shadow)"/>
+  
+  <!-- Metallic Chain Links -->
+  <circle cx="64" cy="20" r="7" fill="none" stroke="#fef08a" stroke-width="3"/>
+  <ellipse cx="64" cy="32" rx="5" ry="8" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+  <ellipse cx="64" cy="44" rx="5" ry="8" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+
+  <!-- Nimbu Mirchi Charm Graphic -->
+  <!-- Top Chillies -->
+  <path d="M 64 48 C 56 52 44 58 40 68 C 38 72 44 70 50 64 C 58 56 62 52 64 48 Z" fill="url(#chilli-grad)"/>
+  <path d="M 64 48 C 72 52 84 58 88 68 C 90 72 84 70 78 64 C 70 56 66 52 64 48 Z" fill="url(#chilli-grad)"/>
+
+  <!-- Juicy Yellow Lemon -->
+  <ellipse cx="64" cy="80" rx="18" ry="19" fill="url(#lemon-grad)" stroke="#a16207" stroke-width="1.2"/>
+  <ellipse cx="58" cy="74" rx="6" ry="7" fill="#ffffff" opacity="0.45" transform="rotate(-20 58 74)"/>
+  <circle cx="56" cy="71" r="2" fill="#ffffff" opacity="0.6"/>
+
+  <!-- Tassel -->
+  <path d="M 64 99 L 58 114 M 64 99 L 64 116 M 64 99 L 70 114" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="64" cy="100" r="3.5" fill="#18181b"/>
+
+  <!-- Golden Sparkles -->
+  <polygon points="98,24 101,30 108,32 101,35 98,42 95,35 88,32 95,30" fill="#fef08a"/>
+  <polygon points="26,78 28,82 33,84 28,86 26,91 24,86 19,84 24,82" fill="#67e8f9"/>
+</svg>

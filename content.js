@@ -12,22 +12,13 @@
 
   const PRESET_CHARACTERS = [
     // Lucky Dangles & Charms (integrated ropes)
-    { id: 'nimbu-mirchi', name: 'Nimbu Mirchi', file: 'assets/nimbu-mirchi.png', hanger: 'jute', isTall: true, hasOwnRope: true },
-    { id: 'nazar-battu', name: 'Nazar Battu', file: 'assets/lucky_nazar_battu.jpg', hanger: 'jute', isTall: true, hasOwnRope: true },
-    { id: 'fengshui-coins', name: 'Feng Shui Coins', file: 'assets/lucky_fengshui_coins.jpg', hanger: 'redsilk', isTall: true, hasOwnRope: true },
-    { id: 'omamori', name: 'Omamori Amulet', file: 'assets/lucky_omamori.jpg', hanger: 'redsilk', isTall: true, hasOwnRope: true },
-    { id: 'maneki-neko', name: 'Maneki Neko', file: 'assets/lucky_maneki.jpg', hanger: 'redsilk', isTall: true, hasOwnRope: true },
-    // Animated GIFs (use chain)
-    { id: 'gif-1', name: 'Animated GIF 1', file: 'assets/mascot.gif', hanger: 'silver', isTall: false, hasOwnRope: false },
-    { id: 'gif-2', name: 'Animated GIF 2', file: 'assets/mascot2.gif', hanger: 'silver', isTall: false, hasOwnRope: false },
-    // Classic Mascots (use chain)
-    { id: 'cat', name: 'Mascot Kitty', file: 'assets/mascot.png', hanger: 'gold', isTall: false, hasOwnRope: false },
-    { id: 'capybara', name: 'Capybara', file: 'assets/capybara.svg', hanger: 'silver', isTall: false, hasOwnRope: false },
-    { id: 'dino', name: 'Dino', file: 'assets/dino.svg', hanger: 'silver', isTall: false, hasOwnRope: false },
-    { id: 'ghost', name: 'Ghost', file: 'assets/ghost.svg', hanger: 'silver', isTall: false, hasOwnRope: false }
+    { id: 'nimbu-mirchi', name: 'Nimbu Mirchi', file: 'assets/nimbu-mirchi.png', hanger: 'jute', isTall: true, hasOwnRope: true }
   ];
 
   function getCharacterMeta(characterId) {
+    if (characterId === 'custom') {
+      return { id: 'custom', name: 'Custom Mascot', isTall: false, hasOwnRope: false, hanger: 'silver' };
+    }
     return PRESET_CHARACTERS.find(c => c.id === characterId) || PRESET_CHARACTERS[0];
   }
 
@@ -314,10 +305,7 @@
     // Bulletproof image fallback
     if (mascotImg) {
       mascotImg.onerror = () => {
-        mascotImg.onerror = () => {
-          mascotImg.onerror = null;
-          mascotImg.src = chrome.runtime.getURL('assets/mascot.png');
-        };
+        mascotImg.onerror = null;
         mascotImg.src = chrome.runtime.getURL('assets/nimbu-mirchi.png');
       };
     }
@@ -378,9 +366,11 @@
       physicsEngine.setSpeedProfile(speed);
     }
 
-    // Load initial preferences from storage
-    if (chrome?.storage?.sync) {
-      chrome.storage.sync.get(['selectedMascot', 'customMascotData', 'swaySpeed', 'ropeStyle'], (res) => {
+    // Load initial preferences from storage (prefers local for custom uploads, with sync fallback)
+    const storageArea = (chrome?.storage?.local) ? chrome.storage.local : chrome?.storage?.sync;
+
+    if (storageArea) {
+      storageArea.get(['selectedMascot', 'customMascotData', 'swaySpeed', 'ropeStyle'], (res) => {
         if (res?.selectedMascot) {
           updateMascotView(res.selectedMascot, res.customMascotData || null, res.ropeStyle || 'auto', false);
         }
@@ -389,15 +379,17 @@
         }
       });
 
-      // Listen for changes from popup
-      chrome.storage.onChanged.addListener((changes, area) => {
-        if (area === 'sync') {
-          chrome.storage.sync.get(['selectedMascot', 'customMascotData', 'ropeStyle', 'swaySpeed'], (res) => {
-            updateMascotView(res.selectedMascot, res.customMascotData, res.ropeStyle, true);
-            if (res.swaySpeed) updateSpeed(res.swaySpeed);
-          });
-        }
-      });
+      // Listen for changes from popup across local & sync storage
+      if (chrome?.storage?.onChanged) {
+        chrome.storage.onChanged.addListener((changes, area) => {
+          if (area === 'local' || area === 'sync') {
+            storageArea.get(['selectedMascot', 'customMascotData', 'ropeStyle', 'swaySpeed'], (res) => {
+              updateMascotView(res.selectedMascot, res.customMascotData, res.ropeStyle, true);
+              if (res.swaySpeed) updateSpeed(res.swaySpeed);
+            });
+          }
+        });
+      }
     }
 
     // 5. Interactive Click & Double-Click Logic
@@ -415,8 +407,8 @@
 
         updateMascotView(nextChar.id, null, currentRopeChoice, true);
 
-        if (chrome?.storage?.sync) {
-          chrome.storage.sync.set({ selectedMascot: nextChar.id });
+        if (chrome?.storage?.local) {
+          chrome.storage.local.set({ selectedMascot: nextChar.id });
         }
         return;
       }

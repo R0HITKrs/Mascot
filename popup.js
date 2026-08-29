@@ -1,22 +1,10 @@
 /**
  * Popup Script: Character Gallery, Lucky Dangles, Ropes, and Settings
+ * Supports seamless manual upload of custom GIFs/PNGs/SVGs via chrome.storage.local
  */
 
 const PRESET_CHARACTERS = [
-  // Lucky Dangles & Charms
-  { id: 'nimbu-mirchi', name: 'Nimbu Mirchi', file: 'assets/nimbu-mirchi.png', hanger: 'jute', isTall: true, category: 'lucky' },
-  { id: 'nazar-battu', name: 'Nazar Battu', file: 'assets/lucky_nazar_battu.jpg', hanger: 'jute', isTall: true, category: 'lucky' },
-  { id: 'fengshui-coins', name: 'Feng Shui Coins', file: 'assets/lucky_fengshui_coins.jpg', hanger: 'redsilk', isTall: true, category: 'lucky' },
-  { id: 'omamori', name: 'Omamori Amulet', file: 'assets/lucky_omamori.jpg', hanger: 'redsilk', isTall: true, category: 'lucky' },
-  { id: 'maneki-neko', name: 'Maneki Neko', file: 'assets/lucky_maneki.jpg', hanger: 'redsilk', isTall: true, category: 'lucky' },
-  // Animated GIFs
-  { id: 'gif-1', name: 'Animated GIF 1', file: 'assets/mascot.gif', hanger: 'silver', isTall: false, category: 'gif' },
-  { id: 'gif-2', name: 'Animated GIF 2', file: 'assets/mascot2.gif', hanger: 'silver', isTall: false, category: 'gif' },
-  // Classic Mascots
-  { id: 'cat', name: 'Mascot Kitty', file: 'assets/mascot.png', hanger: 'gold', isTall: false, category: 'classic' },
-  { id: 'capybara', name: 'Capybara', file: 'assets/capybara.svg', hanger: 'silver', isTall: false, category: 'classic' },
-  { id: 'dino', name: 'Dino', file: 'assets/dino.svg', hanger: 'silver', isTall: false, category: 'classic' },
-  { id: 'ghost', name: 'Ghost', file: 'assets/ghost.svg', hanger: 'silver', isTall: false, category: 'classic' }
+  { id: 'nimbu-mirchi', name: 'Nimbu Mirchi', file: 'assets/nimbu-mirchi.png', hanger: 'jute', isTall: true, category: 'lucky' }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -27,13 +15,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const speedButtons = document.querySelectorAll('.speed-btn');
   const ropeButtons = document.querySelectorAll('.rope-btn');
   const catTabs = document.querySelectorAll('.cat-tab');
+  const brandIcon = document.querySelector('.brand-icon');
 
   let currentSelection = 'nimbu-mirchi';
   let customMascotData = null;
   let currentCategory = 'all';
   let currentRope = 'auto';
 
-  // 1. Render Character Grid
+  // Use chrome.storage.local for reliable large file storage
+  const storage = chrome.storage.local;
+
+  if (brandIcon) {
+    brandIcon.onerror = () => {
+      brandIcon.src = 'assets/icon-48.png';
+    };
+  }
+
+  // 1. Render Character Grid (Available characters + uploaded custom mascot)
   function renderGrid() {
     characterGrid.innerHTML = '';
 
@@ -47,31 +45,53 @@ document.addEventListener('DOMContentLoaded', () => {
       card.className = `character-card ${currentSelection === char.id ? 'active' : ''}`;
       card.dataset.id = char.id;
 
-      card.innerHTML = `
-        <div class="active-badge"></div>
-        <div class="character-thumb">
-          <img src="${char.file}" alt="${char.name}" />
-        </div>
-        <span class="character-name">${char.name}</span>
-      `;
+      const thumb = document.createElement('div');
+      thumb.className = 'character-thumb';
+
+      const img = document.createElement('img');
+      img.src = char.file;
+      img.alt = char.name;
+      img.onerror = () => {
+        card.remove();
+      };
+      thumb.appendChild(img);
+
+      card.innerHTML = `<div class="active-badge"></div>`;
+      card.appendChild(thumb);
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'character-name';
+      nameSpan.textContent = char.name;
+      card.appendChild(nameSpan);
 
       card.addEventListener('click', () => selectCharacter(char.id));
       characterGrid.appendChild(card);
     });
 
     // Render Custom Card if uploaded and in relevant tab
-    if (customMascotData && (currentCategory === 'all' || currentCategory === 'gif')) {
+    if (customMascotData && (currentCategory === 'all' || currentCategory === 'gif' || currentCategory === 'lucky' || currentCategory === 'classic')) {
       const customCard = document.createElement('div');
       customCard.className = `character-card ${currentSelection === 'custom' ? 'active' : ''}`;
       customCard.dataset.id = 'custom';
 
-      customCard.innerHTML = `
-        <div class="active-badge"></div>
-        <div class="character-thumb">
-          <img src="${customMascotData}" alt="Custom" />
-        </div>
-        <span class="character-name">Custom GIF</span>
-      `;
+      const thumb = document.createElement('div');
+      thumb.className = 'character-thumb';
+
+      const customImg = document.createElement('img');
+      customImg.src = customMascotData;
+      customImg.alt = 'Custom';
+      customImg.onerror = () => {
+        customCard.remove();
+      };
+      thumb.appendChild(customImg);
+
+      customCard.innerHTML = `<div class="active-badge"></div>`;
+      customCard.appendChild(thumb);
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'character-name';
+      nameSpan.textContent = 'Custom Mascot';
+      customCard.appendChild(nameSpan);
 
       customCard.addEventListener('click', () => selectCharacter('custom'));
       characterGrid.appendChild(customCard);
@@ -86,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentSelection = id;
     renderGrid();
 
-    chrome.storage.sync.set({
+    storage.set({
       selectedMascot: id,
       customMascotData: customMascotData,
       ropeStyle: currentRope
@@ -104,22 +124,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. Load Storage on Popup Open
-  chrome.storage.sync.get(['selectedMascot', 'customMascotData', 'swaySpeed', 'ropeStyle'], (result) => {
-    if (result.selectedMascot) {
+  storage.get(['selectedMascot', 'customMascotData', 'swaySpeed', 'ropeStyle'], (result) => {
+    if (result && result.selectedMascot) {
       currentSelection = result.selectedMascot;
     } else {
       currentSelection = 'nimbu-mirchi';
     }
 
-    if (result.customMascotData) {
+    if (result && result.customMascotData) {
       customMascotData = result.customMascotData;
     }
 
-    if (result.swaySpeed) {
+    if (result && result.swaySpeed) {
       updateSpeedUI(result.swaySpeed);
     }
 
-    if (result.ropeStyle) {
+    if (result && result.ropeStyle) {
       currentRope = result.ropeStyle;
       updateRopeUI(result.ropeStyle);
     }
@@ -138,17 +158,18 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       currentRope = btn.dataset.rope;
       updateRopeUI(currentRope);
-      chrome.storage.sync.set({ ropeStyle: currentRope });
+      storage.set({ ropeStyle: currentRope });
     });
   });
 
-  // 6. Handle Custom File Upload
+  // 6. Handle Custom File Upload (GIF, PNG, JPEG, SVG, WebP)
   customFileInput.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
       alert('Please select an image/GIF under 5MB.');
+      customFileInput.value = '';
       return;
     }
 
@@ -158,11 +179,20 @@ document.addEventListener('DOMContentLoaded', () => {
       currentSelection = 'custom';
       renderGrid();
 
-      chrome.storage.sync.set({
+      storage.set({
         selectedMascot: 'custom',
         customMascotData: customMascotData
+      }, () => {
+        // Reset file input so user can re-select the same or new file
+        customFileInput.value = '';
       });
     };
+
+    reader.onerror = () => {
+      alert('Error reading image file.');
+      customFileInput.value = '';
+    };
+
     reader.readAsDataURL(file);
   });
 
@@ -172,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentSelection = 'nimbu-mirchi';
     renderGrid();
 
-    chrome.storage.sync.set({
+    storage.set({
       selectedMascot: 'nimbu-mirchi',
       customMascotData: null
     });
@@ -189,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const speed = btn.dataset.speed;
       updateSpeedUI(speed);
-      chrome.storage.sync.set({ swaySpeed: speed });
+      storage.set({ swaySpeed: speed });
     });
   });
 

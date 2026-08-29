@@ -1,0 +1,323 @@
+/* ==========================================================================
+   PHYSICS KEYCHAIN MASCOT & LUCKY DANGLES - ISOLATED STYLES
+   ========================================================================== */
+
+:host {
+  all: initial;
+  display: block;
+  position: fixed;
+  top: 0;
+  right: 48px;
+  z-index: 2147483647;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base Viewport Container (Top Anchor) */
+.keychain-container {
+  position: fixed;
+  top: 0;
+  right: 48px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ==========================================================================
+   ANCHOR BRACKET (Fixed to browser top frame)
+   ========================================================================== */
+.mount-bracket {
+  width: 24px;
+  height: 6px;
+  background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   DYNAMIC PHYSICS PENDULUM RIG (GPU Accelerated)
+   ========================================================================== */
+.keychain-pendulum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center; /* Rotates from top anchor point */
+  transform: rotate(var(--pendulum-angle, 0deg));
+  pointer-events: auto;
+  cursor: grab;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.keychain-pendulum.is-dragging {
+  cursor: grabbing;
+}
+
+/* Hover Glow Feedback */
+.keychain-pendulum:hover {
+  filter: drop-shadow(0 8px 18px rgba(99, 102, 241, 0.4)) brightness(1.03);
+}
+
+
+/* ==========================================================================
+   METALLIC CHAIN & LUCKY ROPE HARDWARE ASSEMBLIES
+   ========================================================================== */
+.chain-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+}
+
+/* For charms with built-in full ropes (e.g. Nimbu Mirchi, Nazar Battu, etc.) */
+.keychain-pendulum.no-chain .chain-assembly {
+  display: none;
+}
+
+.keychain-pendulum.no-chain .mascot-charm {
+  margin-top: 0;
+}
+
+
+/* 1. Classic Silver Chain */
+.hanger-silver .ring-top {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  background: transparent;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 5;
+}
+
+.hanger-silver .chain-link {
+  width: 6px;
+  height: 10px;
+  border-radius: 4px;
+  border: 2px solid #94a3b8;
+  background: linear-gradient(135deg, #e2e8f0 0%, #64748b 100%);
+  margin-top: -3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.05s ease-out;
+}
+
+.hanger-silver .chain-link:nth-child(even) {
+  width: 8px;
+  height: 9px;
+  border-color: #cbd5e1;
+  background: linear-gradient(135deg, #94a3b8 0%, #475569 100%);
+}
+
+.hanger-silver .ring-bottom {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2.5px solid #cbd5e1;
+  margin-top: -3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* 2. Jute Twine Thread Rope (For Nimbu-Mirchi & Nazar Battu) */
+.hanger-jute .ring-top {
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 40% 40%;
+  border: 2.5px solid #d4a373;
+  background: transparent;
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.3);
+}
+
+.hanger-jute .chain-link {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  border: none;
+  background: repeating-linear-gradient(
+    45deg,
+    #d4a373,
+    #d4a373 3px,
+    #bc6c25 3px,
+    #bc6c25 6px
+  );
+  margin-top: -2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.05s ease-out;
+}
+
+.hanger-jute .ring-bottom {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bc6c25;
+  border: 1px solid #dda15e;
+  margin-top: -2px;
+}
+
+/* 3. Braided Red Lucky Silk Cord (For Omamori & Feng Shui) */
+.hanger-redsilk .ring-top {
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 30% 30%;
+  border: 3px solid #dc2626;
+  background: transparent;
+  box-shadow: 0 2px 5px rgba(220, 38, 38, 0.4);
+}
+
+.hanger-redsilk .chain-link {
+  width: 5px;
+  height: 12px;
+  border-radius: 3px;
+  border: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ef4444,
+    #ef4444 3px,
+    #991b1b 3px,
+    #991b1b 6px
+  );
+  margin-top: -2px;
+  box-shadow: 0 1px 3px rgba(185, 28, 28, 0.4);
+  transition: transform 0.05s ease-out;
+}
+
+.hanger-redsilk .ring-bottom {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #b91c1c;
+  border: 2px solid #facc15;
+  transform: rotate(45deg);
+  margin-top: -2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* 4. Golden Metallic Chain */
+.hanger-gold .ring-top {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #facc15;
+  background: transparent;
+  box-shadow: 0 2px 6px rgba(234, 179, 8, 0.4);
+}
+
+.hanger-gold .chain-link {
+  width: 6px;
+  height: 10px;
+  border-radius: 4px;
+  border: 2px solid #eab308;
+  background: linear-gradient(135deg, #fef08a 0%, #ca8a04 100%);
+  margin-top: -3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.05s ease-out;
+}
+
+.hanger-gold .ring-bottom {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2.5px solid #facc15;
+  margin-top: -3px;
+}
+
+/* ==========================================================================
+   MASCOT CHARM ELEMENT
+   ========================================================================== */
+.mascot-charm {
+  position: relative;
+  width: 96px;
+  height: 115px;
+  margin-top: -6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: width 0.3s ease, height 0.3s ease;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.mascot-charm.charm-tall {
+  width: 105px;
+  height: 175px;
+}
+
+.mascot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.15s ease;
+}
+
+/* Flip transition on character change */
+.mascot-flip {
+  transform: rotateY(90deg) scale(0.85);
+  opacity: 0.4;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+/* Floating Character Switch Toast */
+.mascot-toast {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.mascot-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(14px);
+}
+
+/* Micro Sparkle burst */
+.click-sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: #facc15;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparklePop 0.5s ease-out forwards;
+}
+
+@keyframes sparklePop {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0);
+    opacity: 0;
+  }
+}

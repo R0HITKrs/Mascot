@@ -1,0 +1,207 @@
+/* ==========================================================================
+   AUTHENTIC CHROME NEW TAB - MINIMAL & CLEAN
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #202124;
+  --nav-link-color: #5f6368;
+  --search-bg: #ffffff;
+  --search-border: #dfe1e5;
+  --search-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+  --shortcut-bg: #f1f3f4;
+  --shortcut-text: #3c4043;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #202124;
+    --text-color: #e8eaed;
+    --nav-link-color: #bdc1c6;
+    --search-bg: #303134;
+    --search-border: #5f6368;
+    --search-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --shortcut-bg: #303134;
+    --shortcut-text: #e8eaed;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Top Navigation */
+.top-nav {
+  width: 100%;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  margin-right: 80px; /* Space for the mascot */
+}
+
+.nav-link {
+  color: var(--nav-link-color);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  transition: opacity 0.15s ease;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.apps-icon {
+  color: var(--nav-link-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.apps-icon:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+/* Center Search Container */
+.google-center {
+  margin-top: 10vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  padding: 0 16px;
+}
+
+.logo-wrapper {
+  margin-bottom: 28px;
+}
+
+.google-logo {
+  display: block;
+}
+
+/* Search Box */
+.search-form {
+  width: 100%;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  background-color: var(--search-bg);
+  border: 1px solid var(--search-border);
+  border-radius: 24px;
+  padding: 0 16px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.search-bar:hover,
+.search-bar:focus-within {
+  box-shadow: var(--search-shadow);
+  border-color: transparent;
+}
+
+.search-icon {
+  color: #9aa0a6;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.search-mic {
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  transition: color 0.15s ease;
+}
+
+.search-mic:hover {
+  color: #4285F4;
+}
+
+/* Shortcuts */
+.shortcuts-container {
+  display: flex;
+  gap: 20px;
+  margin-top: 36px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  width: 80px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.shortcut-item:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.shortcut-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--shortcut-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shortcut-title {
+  font-size: 12px;
+  color: var(--shortcut-text);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.youtube-bg { background-color: #cc0000; }
+.github-bg { background-color: #24292e; }
+.gmail-bg { background-color: var(--shortcut-bg); }

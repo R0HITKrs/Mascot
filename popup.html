@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keychain Mascot & Lucky Dangles</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <img src="assets/icon.svg" class="brand-icon" alt="Icon" />
+        <div class="brand-text">
+          <h1>Keychain Mascot</h1>
+          <span class="version-tag">v1.4.0</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="testSwingBtn" class="btn-icon" title="Test Swing" aria-label="Test Swing">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+      <button class="cat-tab active" data-cat="all">All</button>
+      <button class="cat-tab" data-cat="lucky">🍀 Lucky Dangles</button>
+      <button class="cat-tab" data-cat="gif">✨ GIFs</button>
+      <button class="cat-tab" data-cat="classic">🐱 Classics</button>
+    </div>
+
+    <!-- Section: Character Gallery -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Select Mascot / Dangle</span>
+        <span class="hint-text">Double-click on page to cycle</span>
+      </div>
+      <div class="character-grid" id="characterGrid">
+        <!-- Injected dynamically by popup.js -->
+      </div>
+    </div>
+
+    <!-- Section: Hanging Rope / Cord Style -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Hanging Rope / Chain Style</span>
+      </div>
+      <div class="rope-selector" id="ropeSelector">
+        <button class="rope-btn active" data-rope="auto" title="Default signature rope for each charm">Auto</button>
+        <button class="rope-btn" data-rope="jute" title="Rustic Jute Twine">🪢 Jute</button>
+        <button class="rope-btn" data-rope="redsilk" title="Red Silk Lucky Cord">🏮 Red Silk</button>
+        <button class="rope-btn" data-rope="gold" title="Gold Chain">✨ Gold</button>
+        <button class="rope-btn" data-rope="silver" title="Silver Chain">⛓️ Silver</button>
+      </div>
+    </div>
+
+    <!-- Section: Custom GIF Upload -->
+    <div class="section upload-section">
+      <div class="section-header">
+        <span class="section-title">Upload Custom GIF / Image</span>
+      </div>
+      <div class="upload-area">
+        <label for="customFileInput" class="upload-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+          </svg>
+          <span>Choose GIF / PNG / SVG</span>
+        </label>
+        <input type="file" id="customFileInput" accept="image/gif,image/png,image/jpeg,image/webp,image/svg+xml" style="display: none;" />
+        <button id="clearCustomBtn" class="btn-text danger" style="display: none;">Remove Custom</button>
+      </div>
+    </div>
+
+    <!-- Section: Sway Speed Options -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Sway Speed</span>
+      </div>
+      <div class="speed-toggle" id="speedToggle">
+        <button class="speed-btn" data-speed="gentle">Gentle</button>
+        <button class="speed-btn active" data-speed="normal">Normal</button>
+        <button class="speed-btn" data-speed="energetic">Energetic</button>
+      </div>
+    </div>
+
+    <!-- Footer Notice -->
+    <div class="footer">
+      <p>💡 Click any charm to swing with physics momentum!</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
